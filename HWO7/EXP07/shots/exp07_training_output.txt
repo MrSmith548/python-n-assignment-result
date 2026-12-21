@@ -1,0 +1,8 @@
+显卡： NVIDIA GeForce RTX 4060 Laptop GPU
+PyTorch 使用的 CUDA 版本： 12.1
+Epoch 1: train loss=0.6778, test accuracy=81.65%
+Epoch 2: train loss=0.4549, test accuracy=83.79%
+Epoch 3: train loss=0.4104, test accuracy=84.99%
+Epoch 4: train loss=0.3834, test accuracy=85.29%
+Epoch 5: train loss=0.3640, test accuracy=85.81%
+TensorBoard 日志目录： runs/exp07_20261215_170203

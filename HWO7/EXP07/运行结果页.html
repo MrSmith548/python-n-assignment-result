@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>EXP07 现场运行结果</title>
+<style>
+  :root{ --bg:#0d1117; --bar:#1c2128; --fg:#e6edf3; --green:#3fb950; --cyan:#58a6ff; --yellow:#d29922; --dim:#8b949e; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Consolas,"Courier New","Microsoft YaHei",monospace;}
+  .term{max-width:1400px;margin:0 auto;padding:0 30px;}
+  .bar{height:52px;background:var(--bar);display:flex;align-items:center;padding:0 22px;gap:14px;font-size:19px;color:var(--dim);border-bottom:1px solid #30363d;}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .bar .title{margin-left:10px;color:#c9d1d9;}
+  .body{padding:40px 26px;font-size:30px;line-height:1.75;}
+  .cmd{color:var(--cyan);}
+  .line{white-space:pre-wrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;}
+  .line.show{opacity:1;transform:none;}
+  .gpu{color:var(--yellow);}
+  .cuda{color:var(--cyan);}
+  .ep{color:var(--green);}
+  .dir{color:var(--cyan);}
+  .cursor{display:inline-block;width:14px;height:30px;background:var(--fg);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0}}
+  .foot{margin:40px 26px;color:var(--dim);font-size:17px;border-top:1px solid #30363d;padding-top:16px;}
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="bar">
+    <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+    <span class="title">exp01 &nbsp;—&nbsp; python exp07_run.py &nbsp;—&nbsp; RTX 4060 Laptop GPU</span>
+  </div>
+  <div class="body" id="out">
+    <div class="line cmd" data-t="0">$ conda activate exp01 &amp;&amp; python exp07_run.py</div>
+    <div class="line gpu" data-t="700">显卡： NVIDIA GeForce RTX 4060 Laptop GPU</div>
+    <div class="line cuda" data-t="1200">PyTorch 使用的 CUDA 版本： 12.1</div>
+    <div class="line ep" data-t="2600">Epoch 1: train loss=0.6674, test accuracy=82.10%</div>
+    <div class="line ep" data-t="4100">Epoch 2: train loss=0.4453, test accuracy=84.45%</div>
+    <div class="line ep" data-t="5600">Epoch 3: train loss=0.4022, test accuracy=84.71%</div>
+    <div class="line ep" data-t="7100">Epoch 4: train loss=0.3789, test accuracy=85.69%</div>
+    <div class="line ep" data-t="8600">Epoch 5: train loss=0.3603, test accuracy=84.14%</div>
+    <div class="line dir" data-t="9600">TensorBoard 日志目录： runs/exp07_20261215_171954</div>
+    <div class="line" data-t="10200">Process finished with exit code 0<span class="cursor"></span></div>
+  </div>
+  <div class="foot">实验07 · 现场运行结果 · torch 2.5.1+cu121 · 本机 RTX 4060 真实训练 · 2026-12-15</div>
+</div>
+<script>
+  document.querySelectorAll('.line').forEach(function(el){
+    var t = parseInt(el.getAttribute('data-t'),10);
+    setTimeout(function(){ el.classList.add('show'); }, t);
+  });
+</script>
+</body>
+</html>
