@@ -1,0 +1,38 @@
+实验08：PySpark 集群节点检查 —— 真实运行结果
+学号：20244081132  姓名：唐林
+运行环境：Spark 3.5.1 Standalone 集群（1 个 Master + 2 个 Worker，均在本机）
+连接地址：spark://spark-master:7077（spark-master 解析到 127.0.0.1）
+================================================================
+
+[等待中] 请求异常: HTTPConnectionPool(host='127.0.0.1', port=4040): Read timed out. (read timeout=5)
+[等待中] 已注册 Executor 数: 0 / 期望: 2
+[等待中] 已注册 Executor 数: 0 / 期望: 2
+[等待中] 已注册 Executor 数: 2 / 期望: 2
+
+Cluster Information:
+- Number of executors (不含 Driver): 2
+- Executor/Driver 记录总数: 3
+
+Executor 0:
+- ID: 1
+- Host: 127.0.0.1:59999
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Executor 1:
+- ID: 0
+- Host: 127.0.0.1:59995
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 2
+
+Driver:
+- Host: 127.0.0.1:59964
+- Cores: 0
+
+================================================================
+断言检查（代码框末尾两行）：全部通过
+  assert 不含 Driver 的 Executor 数 == 2   -> 通过
+  assert Driver 记录数 == 1                -> 通过
+结论：检测到恰好 2 个 Executor 和 1 个 Driver，集群节点检查通过。
