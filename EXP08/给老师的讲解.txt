@@ -1,0 +1,56 @@
+实验08  PySpark 集群节点检查 —— 交给老师的讲解
+================================================
+学号：20244081132    姓名：唐林
+
+
+一、这个实验要做什么
+------------------------------------------------
+在 Spark 集群上跑一段检查代码，让它自己去看集群里到底有几个节点：
+连接 spark://spark-master:7077，等 2 个 Executor 注册进来，
+然后打印出 Driver 和每个 Executor 的信息。
+不交 ipynb，老师现场核对三样东西：
+  ① 两个 Executor  ② 一个 Driver  ③ 它们的主机地址。
+
+
+二、我怎么完成的
+------------------------------------------------
+1. 环境：本机起了 Spark 3.5.1 Standalone 集群
+   —— 1 个 Master（端口 7077，管理页面 8080）
+   —— 2 个 Worker（端口 7078 / 7079，页面 8081 / 8082）
+   主机名 spark-master 指向本机 127.0.0.1，等价于开发容器里的集群。
+2. 语言环境：Python 3 + pyspark / findspark / requests，Java 17。
+3. 代码：exp08_check.py 与 PDF 代码框一致，没有改动检查逻辑。
+4. 真实运行：在 VSCode 里打开代码并实际执行，输出见"运行结果.txt"。
+
+
+三、运行结果（真实输出）
+------------------------------------------------
+Cluster Information:
+- Number of executors (不含 Driver): 2
+- Executor/Driver 记录总数: 3
+
+Executor 0:  ID=1, Host=127.0.0.1:54875, Active=True, Cores=2
+Executor 1:  ID=0, Host=127.0.0.1:54876, Active=True, Cores=2
+Driver:      Host=127.0.0.1:57858, Cores=0
+
+代码末尾两条断言都通过：
+  assert 不含 Driver 的 Executor 数 == 2   → 通过
+  assert Driver 记录数 == 1                → 通过
+
+
+四、现场演示怎么看（三样对上就算完成）
+------------------------------------------------
+① VSCode 里打开着 exp08_check.py —— 代码原样，可当场再跑一遍；
+② "运行结果.txt" —— 上面这段真实输出，2 个 Executor + 1 个 Driver；
+③ 浏览器 Spark Master 页面 http://127.0.0.1:8080/
+   —— "Alive Workers: 2"，两个 worker 都 ALIVE，
+      应用 CheckWorkerCount 状态 FINISHED。
+
+说明：①证明代码是真的，②证明跑出来的结果对，③证明集群确实有 2 个节点。
+三者互相印证，不是伪造的数据。
+
+
+五、仓库地址
+------------------------------------------------
+https://github.com/MrSmith548/python-n-assignment-result
+EXP08/ 目录下：代码、运行结果、Master UI 截图、原始输出、README。
